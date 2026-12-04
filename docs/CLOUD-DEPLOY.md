@@ -1,0 +1,53 @@
+# Cloud deployment (Render, free tier)
+
+This repository can run as a single free web service: FastAPI + the built React
+frontend + Tesseract OCR, all in one container, served under one URL.
+
+## What is in the repo for the cloud
+
+| File | Purpose |
+| --- | --- |
+| `Dockerfile` | Multi-stage image: builds the React frontend, then a `python:3.12-slim` runtime with `tesseract-ocr` (eng / ben / chi_sim) |
+| `render.yaml` | Render Blueprint: free Docker web service, health check on `/api/health`, auto-deploy on push |
+| `requirements.cloud.txt` | Backend runtime pins for Linux (no `pywebview` / `pyinstaller` / PaddleOCR) |
+| `.dockerignore` | Keeps build context small (no `node_modules`, `tools/`, `models/`, databases) |
+
+## Deploy
+
+1. Push this repository to GitHub.
+2. Render dashboard → **New + → Blueprint → connect the repository**.
+   Render reads `render.yaml` and creates the service; the first build takes a
+   few minutes (npm ci + vite build + pip install).
+3. When the build finishes, open the service URL, e.g.
+   `https://bpi-xxxx.onrender.com`.
+
+Every subsequent `git push` to `main` redeploys automatically.
+
+## Environment variables
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `BPI_OCR_ENGINE` | `tesseract` (set in `render.yaml`) | OCR engine used by the cloud image |
+| `BPI_AUTO_START_WORKER` | `0` | Worker starts on demand from **Processing Centre → Start / resume**, which keeps the free instance within its memory budget |
+| `BPI_IMAGE_WORKERS` / `BPI_OCR_WORKERS` | `1` | Concurrency |
+| `BPI_AUTH_USER` / `BPI_AUTH_PASS` | unset | When both are set, every request requires HTTP Basic credentials; the browser shows the native login prompt, no frontend changes needed |
+
+## Behaviour of the free instance
+
+- **Ephemeral disk.** The SQLite database and imported evidence live in the
+  container filesystem and reset on each redeploy/restart. Use the in-app
+  **Backups** page or export the workbook to keep anything.
+- **Sleeps after inactivity.** The first request after ~15 minutes of no
+  traffic takes ~30-60s to wake the service.
+- **Start the OCR worker manually** from the Processing Centre when you import
+  evidence.
+- Optional: add the Basic-auth secrets above before sharing the link publicly.
+
+## Local image build
+
+```
+docker build -t bpi .
+docker run --rm -p 8000:8000 -e BPI_AUTH_USER=demo -e BPI_AUTH_PASS=change-me bpi
+```
+
+Then open http://localhost:8000.

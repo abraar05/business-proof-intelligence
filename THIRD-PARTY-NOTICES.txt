@@ -1,0 +1,44 @@
+Business Proof Intelligence 1.0.0
+Third-party notices
+
+This application bundles the following open-source components. Their licences
+apply to those components; the BPI application code remains the property of its
+author. No component phones home at runtime.
+
+Runtime
+-------
+Python 3.12                         PSF License 2.0
+FastAPI                             MIT
+Starlette                           BSD-3-Clause
+Uvicorn                             BSD-3-Clause
+SQLAlchemy                          MIT
+Pydantic / pydantic-settings        MIT
+Pillow                              HPND
+pillow-heif (libheif)               BSD-3-Clause / LGPL-3.0
+NumPy                               BSD-3-Clause
+SciPy                               BSD-3-Clause
+OpenCV                              Apache-2.0
+ImageHash                           BSD-2-Clause
+RapidFuzz                           MIT
+psutil                              BSD-3-Clause
+openpyxl                            MIT
+httpx                               BSD-3-Clause
+PyWebView                           BSD-3-Clause
+pythonnet                           MIT
+Tesseract OCR 5.4                   Apache-2.0
+
+Frontend
+--------
+React / React DOM                   MIT
+React Router                        MIT
+Lucide icons                        ISC
+Vite                                MIT
+TypeScript                          Apache-2.0
+
+Tesseract
+---------
+A copy of the Tesseract licence is included in the portable build at
+tools/tesseract/doc/LICENSE. Tesseract is used as a separate executable and
+is not linked into the BPI binary.
+
+Full licence texts are available from the respective projects.

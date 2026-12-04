@@ -1,0 +1,27 @@
+# Render Blueprint — one free web service running the full app
+# (FastAPI + built React frontend + Tesseract OCR) behind a single URL.
+#
+# BPI_AUTH_USER / BPI_AUTH_PASS are created as secrets in the dashboard:
+# when both are set the app asks for HTTP Basic credentials, which the
+# browser prompts for natively. Leave them empty to run the demo open.
+services:
+  - type: web
+    name: bpi
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: BPI_OCR_ENGINE
+        value: tesseract
+      - key: BPI_AUTO_START_WORKER
+        value: "0"
+      - key: BPI_IMAGE_WORKERS
+        value: "1"
+      - key: BPI_OCR_WORKERS
+        value: "1"
+      - key: BPI_AUTH_USER
+        sync: false
+      - key: BPI_AUTH_PASS
+        sync: false

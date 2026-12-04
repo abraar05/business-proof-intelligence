@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.buildvenv/
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+
+# Build artifacts (Windows release pipeline)
+build/
+dist_installer/
+release/
+*.zip
+
+# Runtime data — never committed
+database/*.sqlite3*
+storage/
+logs/
+exports/
+backups/
+.env
+*.log
+
+# Bundled binaries and OCR models (Windows-only payload)
+tools/
+models/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,26 @@
+# Never copy into the image build context
+.git
+.github
+.buildvenv
+.pytest_cache
+**/__pycache__
+**/node_modules
+frontend/dist
+build
+dist_installer
+release
+database
+storage
+logs
+exports
+backups
+tools
+models
+docs
+installer
+desktop
+scripts
+tests
+*.zip
+*.log
+.env

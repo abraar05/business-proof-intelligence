@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Business Proof Intelligence</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #070d18;
+    --panel: #0f1b2d;
+    --line: #1e3350;
+    --text: #e6eefb;
+    --muted: #8ea3c2;
+    --blue: #38bdf8;
+    --indigo: #6366f1;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(900px 520px at 18% -10%, rgba(56, 189, 248, 0.16), transparent 62%),
+      radial-gradient(760px 480px at 88% 108%, rgba(99, 102, 241, 0.14), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(142, 163, 194, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(142, 163, 194, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 76%);
+    pointer-events: none;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(7, 13, 24, 0.5) 100%);
+    pointer-events: none;
+  }
+  .stage {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 36px;
+  }
+  .card {
+    width: min(560px, 100%);
+    padding: 42px 46px 36px;
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    border-radius: 22px;
+    background: linear-gradient(165deg, rgba(19, 34, 56, 0.9), rgba(10, 20, 35, 0.94));
+    box-shadow:
+      0 40px 100px rgba(0, 0, 0, 0.55),
+      0 1px 0 rgba(255, 255, 255, 0.045) inset;
+    text-align: center;
+    animation: card-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+  .mark {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 24px;
+    filter: drop-shadow(0 16px 30px rgba(56, 189, 248, 0.26));
+  }
+  .mark::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 30px;
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    animation: halo 2.6s ease-in-out infinite;
+  }
+  @keyframes halo {
+    0%, 100% { opacity: 0.35; transform: scale(0.97); }
+    50% { opacity: 0.9; transform: scale(1.015); }
+  }
+  .mark svg { width: 100%; height: 100%; display: block; }
+  .eyebrow {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 650;
+  }
+  .subtitle {
+    margin: 9px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .progress {
+    position: relative;
+    height: 5px;
+    margin: 32px 0 12px;
+    border-radius: 99px;
+    background: #0a1424;
+    border: 1px solid #1a2d49;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    width: 8%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--blue), var(--indigo));
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.5);
+    transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.5s linear infinite;
+  }
+  @keyframes shimmer { to { transform: translateX(100%); } }
+  .status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .status { display: inline-flex; align-items: center; gap: 8px; text-align: left; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { opacity: 0.4; } }
+  .pct { font-variant-numeric: tabular-nums; color: #b7c8e1; }
+  .privacy {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid #182a44;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: #64789a;
+  }
+  .privacy svg { width: 13px; height: 13px; stroke: #64789a; }
+  .version {
+    position: fixed;
+    right: 22px;
+    bottom: 18px;
+    z-index: 3;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: #4b5f7e;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <main class="card" role="status" aria-live="polite">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g" x1="18" y1="10" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#38bdf8" />
+              <stop offset="0.55" stop-color="#818cf8" />
+              <stop offset="1" stop-color="#6366f1" />
+            </linearGradient>
+            <linearGradient id="s" x1="40" y1="26" x2="86" y2="104" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#06101f" stop-opacity="0.03" />
+              <stop offset="1" stop-color="#06101f" stop-opacity="0.22" />
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="122" height="122" rx="30" fill="#0a1526" stroke="#1c3352" />
+          <path d="M64 19 105 33v34c0 22-15 37-41 48-26-11-41-26-41-48V33L64 19Z" fill="url(#g)" />
+          <path d="M64 26.5 98 38v28.5c0 18.4-12.2 30.4-34 40.2-21.8-9.8-34-21.8-34-40.2V38L64 26.5Z" fill="url(#s)" />
+          <path d="m44 65 13 13 28-30" fill="none" stroke="#f4fbff" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="eyebrow">Local-first evidence intelligence</div>
+      <h1>Business Proof Intelligence</h1>
+      <p class="subtitle">Turning business evidence into verified, auditable records.</p>
+
+      <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+      <div class="status-row">
+        <span class="status"><span class="dot"></span><span id="status">Preparing your workspace…</span></span>
+        <span class="pct" id="pct">0%</span>
+      </div>
+
+      <div class="privacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="10" width="16" height="11" rx="2.5" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+        </svg>
+        100% local · nothing leaves this computer
+      </div>
+    </main>
+  </div>
+  <div class="version">VERSION 1.0.0</div>
+
+  <script>
+    const bar = document.getElementById("bar");
+    const label = document.getElementById("status");
+    const pct = document.getElementById("pct");
+    let current = 8;
+    function paint(value) {
+      current = Math.max(current, Math.min(100, Number(value) || 0));
+      bar.style.width = current + "%";
+      pct.textContent = Math.round(current) + "%";
+    }
+    paint(8);
+    window.bpiSplash = function (text, value) {
+      if (text) label.textContent = text;
+      paint(value);
+    };
+    const hints = [
+      [700, "Checking the local database…", 22],
+      [1500, "Starting the private OCR engine…", 46],
+      [3200, "Preparing the verification workbench…", 68],
+      [6000, "Almost ready…", 84]
+    ];
+    hints.forEach(([ms, text, value]) => setTimeout(() => {
+      if (current < value) { label.textContent = text; paint(value); }
+    }, ms));
+  </script>
+</body>
+</html>
