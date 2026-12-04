@@ -4,7 +4,8 @@ Local-first application for turning business evidence (invoices, receipts, chat
 screenshots, bank slips, IMEI photos) into structured, verified, reconciled and
 auditable records. Every record is traceable to a permanent Proof ID.
 
-**Live demo:** _deploying — see below_
+**Live demo:** https://bpi-bai3.onrender.com _(Render free instance currently unreachable — see Modal below)_
+**Source:** https://github.com/abraar05/business-proof-intelligence
 
 ## Quick start (Windows 11, no admin)
 
@@ -32,20 +33,27 @@ python -m pytest -q
 
 37 tests (18 acceptance + 19 unit). Real OCR tests use the bundled engines.
 
-## Cloud deployment (free)
+## Cloud deployment (free, no card)
 
-The repository ships a `Dockerfile` and a `render.yaml` blueprint: one free
-Render web service runs FastAPI, the built React frontend and Tesseract OCR
-(eng / ben / chi_sim) behind a single public URL, and redeploys on every push.
+The recommended host is **Modal** ($30/month free compute, custom Debian image,
+no credit card). It runs FastAPI, the built React frontend and Tesseract OCR
+(eng / ben / chi_sim) behind one public HTTPS URL:
 
-1. Fork/push this repo to GitHub.
-2. In Render: **New → Blueprint → select the repo** (uses `render.yaml`).
-3. Optional — protect the demo with HTTP Basic auth by adding the secrets
-   `BPI_AUTH_USER` and `BPI_AUTH_PASS` in the service's environment settings;
-   the browser prompts for them natively.
+```powershell
+python -m pip install --upgrade modal
+modal setup
+modal deploy deploy/modal_app.py
+```
 
-Notes: the cloud instance uses an ephemeral disk, so imported demo data resets
-on each redeploy; the OCR worker starts on demand from the Processing Centre.
+Optional Basic auth: set `BPI_AUTH_USER` and `BPI_AUTH_PASS` before deploying.
+See [`docs/MODAL-DEPLOY.md`](docs/MODAL-DEPLOY.md) for cost, data and operations.
+
+A Render Blueprint (`render.yaml`) and a plain `Dockerfile` are also included
+for hosts that support Docker; the earlier Render free instance is currently
+unreachable, which is why Modal is the recommended path.
+
+Notes: cloud containers use ephemeral disk, so imported demo data resets on
+redeploy; the OCR worker starts on demand from the Processing Centre.
 
 ## Features
 
