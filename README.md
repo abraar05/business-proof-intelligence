@@ -4,8 +4,11 @@ Local-first application for turning business evidence (invoices, receipts, chat
 screenshots, bank slips, IMEI photos) into structured, verified, reconciled and
 auditable records. Every record is traceable to a permanent Proof ID.
 
-**Live demo:** https://bpi-bai3.onrender.com _(Render free instance currently unreachable — see Modal below)_
+**Live demo:** https://abthehitler05--bpi-web.modal.run
 **Source:** https://github.com/abraar05/business-proof-intelligence
+
+> Hosted on Modal (free tier). Demo data is ephemeral and resets when the
+> container is replaced; use Exports or Backups to keep anything important.
 
 ## Quick start (Windows 11, no admin)
 
@@ -35,9 +38,9 @@ python -m pytest -q
 
 ## Cloud deployment (free, no card)
 
-The recommended host is **Modal** ($30/month free compute, custom Debian image,
-no credit card). It runs FastAPI, the built React frontend and Tesseract OCR
-(eng / ben / chi_sim) behind one public HTTPS URL:
+The demo runs on **Modal** ($30/month free compute, custom Debian image, no
+credit card). It runs FastAPI, the built React frontend and Tesseract OCR
+(eng / ben / chi_sim) behind one public HTTPS URL. To redeploy from scratch:
 
 ```powershell
 python -m pip install --upgrade modal
@@ -52,8 +55,8 @@ A Render Blueprint (`render.yaml`) and a plain `Dockerfile` are also included
 for hosts that support Docker; the earlier Render free instance is currently
 unreachable, which is why Modal is the recommended path.
 
-Notes: cloud containers use ephemeral disk, so imported demo data resets on
-redeploy; the OCR worker starts on demand from the Processing Centre.
+Notes: Modal containers use ephemeral disk, so imported demo data resets on
+redeploy; the OCR worker runs inside the app container.
 
 ## Features
 

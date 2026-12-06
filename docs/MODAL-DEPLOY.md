@@ -5,6 +5,12 @@ card**. It runs a normal Debian container, so the same app that runs on Render
 runs here: FastAPI, the built React frontend, Tesseract with English / Bengali /
 Simplified Chinese, all behind one public HTTPS URL.
 
+## Live deployment
+
+- URL: **https://abthehitler05--bpi-web.modal.run**
+- App: `bpi` (workspace `abthehitler05`)
+- Health check: `GET /api/health` → `{"status":"ok", ...}`
+
 ## Why Modal
 
 | | |
