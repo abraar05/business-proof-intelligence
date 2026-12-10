@@ -36,13 +36,20 @@ def _tesseract_paths() -> tuple[str, Optional[str]]:
     return command, prefix
 
 
+def _run_tesseract(args: list[str], **kwargs) -> subprocess.CompletedProcess:
+    """Run Tesseract without opening a console window on Windows."""
+    if os.name == "nt":
+        kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+    return subprocess.run(args, **kwargs)
+
+
 class TesseractEngine:
     name = "tesseract"
 
     def is_available(self) -> bool:
         command, _ = _tesseract_paths()
         try:
-            proc = subprocess.run(
+            proc = _run_tesseract(
                 [command, "--version"],
                 capture_output=True, text=True, timeout=20,
                 cwd=str(Path(command).parent),
@@ -55,7 +62,7 @@ class TesseractEngine:
     def version(self) -> str:
         command, _ = _tesseract_paths()
         try:
-            proc = subprocess.run(
+            proc = _run_tesseract(
                 [command, "--version"], capture_output=True, text=True, timeout=20,
                 cwd=str(Path(command).parent),
             )
@@ -68,7 +75,7 @@ class TesseractEngine:
     def list_languages(self) -> list[str]:
         command, _ = _tesseract_paths()
         try:
-            proc = subprocess.run(
+            proc = _run_tesseract(
                 [command, "--list-langs"], capture_output=True, text=True, timeout=20,
                 cwd=str(Path(command).parent),
             )
@@ -87,7 +94,7 @@ class TesseractEngine:
         if prefix:
             env["TESSDATA_PREFIX"] = prefix
         try:
-            proc = subprocess.run(
+            proc = _run_tesseract(
                 [command, str(Path(image_path).resolve()), "stdout", "--psm", "0"],
                 capture_output=True, text=True, timeout=25, encoding="utf-8", errors="replace",
                 cwd=str(Path(command).parent), env=env,
@@ -113,7 +120,7 @@ class TesseractEngine:
         # ``tessdata/configs``; without this flag the engine would print plain
         # text and the TSV parser would silently produce an empty result.
         try:
-            proc = subprocess.run(
+            proc = _run_tesseract(
                 [
                     command,
                     str(Path(image_path).resolve()),
