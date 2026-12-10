@@ -1,11 +1,11 @@
-﻿# Never copy into the cloud build context
+# Never copy into the cloud build context
 .git
 .github
 .buildvenv
 .pytest_cache
 **/__pycache__
 **/*.pyc
-frontend/node_modules
+**/node_modules
 frontend/dist
 
 # Root-level generated artifacts and runtime data only
