@@ -11,23 +11,24 @@ frontend/dist/
 frontend/tsconfig.tsbuildinfo
 
 # Build artifacts (Windows release pipeline)
-build/
-dist_installer/
-release/
+/build/
+/dist_installer/
+/release/
+/dist/
 *.zip
 
-# Runtime data — never committed
-database/*.sqlite3*
-storage/
-logs/
-exports/
-backups/
+# Runtime data - never committed
+/database/
+/storage/
+/logs/
+/exports/
+/backups/
 .env
 *.log
 
 # Bundled binaries and OCR models (Windows-only payload)
-tools/
-models/
+/tools/
+/models/
 
 # OS / editor
 Thumbs.db
