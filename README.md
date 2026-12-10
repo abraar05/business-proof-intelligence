@@ -4,11 +4,11 @@ Local-first application for turning business evidence (invoices, receipts, chat
 screenshots, bank slips, IMEI photos) into structured, verified, reconciled and
 auditable records. Every record is traceable to a permanent Proof ID.
 
-**Live demo:** https://abthehitler05--bpi-web.modal.run
+**Live demo:** https://bpi-bai3.onrender.com
 **Source:** https://github.com/abraar05/business-proof-intelligence
 
-> Hosted on Modal (free tier). Demo data is ephemeral and resets when the
-> container is replaced; use Exports or Backups to keep anything important.
+> Hosted on Render (free tier). Demo data is ephemeral and resets on redeploy,
+> restart or idle spin-down; use Exports or Backups to keep anything important.
 
 ## Quick start (Windows 11, no admin)
 
@@ -36,27 +36,30 @@ python -m pytest -q
 
 37 tests (18 acceptance + 19 unit). Real OCR tests use the bundled engines.
 
-## Cloud deployment (free, no card)
+## Cloud deployment (free)
 
-The demo runs on **Modal** ($30/month free compute, custom Debian image, no
-credit card). It runs FastAPI, the built React frontend and Tesseract OCR
-(eng / ben / chi_sim) behind one public HTTPS URL. To redeploy from scratch:
+The live demo runs on a **Render** free web service. It runs FastAPI, the built
+React frontend and Tesseract OCR (eng / ben / chi_sim) behind one public HTTPS
+URL.
 
-```powershell
-python -m pip install --upgrade modal
-modal setup
-modal deploy deploy/modal_app.py
-```
+- **Current instance:** https://bpi-bai3.onrender.com
+- **Blueprint:** [`render.yaml`](render.yaml) + [`Dockerfile`](Dockerfile)
+- **Render setup:** *New → Blueprint → connect
+  `github.com/abraar05/business-proof-intelligence`*, choose the **Free** plan.
+  Render reads `render.yaml`, builds the image and redeploys on every push to
+  `main`. See [`docs/CLOUD-DEPLOY.md`](docs/CLOUD-DEPLOY.md).
+- **Optional Basic auth:** set `BPI_AUTH_USER` and `BPI_AUTH_PASS` in the
+  service's environment settings; the browser prompts for them natively.
 
-Optional Basic auth: set `BPI_AUTH_USER` and `BPI_AUTH_PASS` before deploying.
-See [`docs/MODAL-DEPLOY.md`](docs/MODAL-DEPLOY.md) for cost, data and operations.
+Notes: Render containers use ephemeral disk, so imported demo data resets on
+redeploy, restart or idle spin-down. Free instances sleep after ~15 minutes
+without inbound traffic; the first request after that takes ~30-60 seconds.
+Free Render services count against monthly included instance hours, outbound
+bandwidth and pipeline minutes.
 
-A Render Blueprint (`render.yaml`) and a plain `Dockerfile` are also included
-for hosts that support Docker; the earlier Render free instance is currently
-unreachable, which is why Modal is the recommended path.
-
-Notes: Modal containers use ephemeral disk, so imported demo data resets on
-redeploy; the OCR worker runs inside the app container.
+A Modal blueprint (`deploy/modal_app.py`, [`docs/MODAL-DEPLOY.md`](docs/MODAL-DEPLOY.md))
+is also included as an optional free-tier alternative; it is not the currently
+active deployment.
 
 ## Features
 

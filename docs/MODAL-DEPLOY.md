@@ -5,11 +5,20 @@ card**. It runs a normal Debian container, so the same app that runs on Render
 runs here: FastAPI, the built React frontend, Tesseract with English / Bengali /
 Simplified Chinese, all behind one public HTTPS URL.
 
-## Live deployment
+## Currently active deployment
 
-- URL: **https://abthehitler05--bpi-web.modal.run**
-- App: `bpi` (workspace `abthehitler05`)
+- URL: **https://bpi-bai3.onrender.com**
+- Provider: Render Free
 - Health check: `GET /api/health` → `{"status":"ok", ...}`
+
+## Modal deployment (optional, not currently active)
+
+- URL pattern: `https://<workspace>--bpi-web.modal.run`
+- App: `bpi`
+- Health check: `GET /api/health` → `{"status":"ok", ...}`
+
+The earlier `abthehitler05--bpi-web.modal.run` deployment is no longer active;
+the working public instance is the Render service above.
 
 ## Why Modal
 
@@ -88,5 +97,5 @@ volume is best for a single writer, which is why `max_containers=1` is set.
 ## Compared with the Render blueprint
 
 `render.yaml` / `Dockerfile` remain in the repo and work on Render's free tier.
-The Render service for this project is currently suspended at the account level,
-which is why Modal is the recommended free host.
+This project currently uses the Render free service as its active public demo;
+Modal remains an optional deployment target.
